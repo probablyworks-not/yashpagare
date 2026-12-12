@@ -1,6 +1,6 @@
 # Yash Pagare
 
-A minimal personal website with an animated sunflower, a scrolling heading, a short biography, products, and a space for ideas and thoughts.
+A minimal personal website with an animated sunflower, a scrolling heading, a short biography, and products.
 
 ## Run locally
 

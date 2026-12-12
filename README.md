@@ -1,0 +1,22 @@
+# Yash Pagare
+
+A minimal personal website with an animated sunflower, a scrolling heading, a short biography, products, and a space for ideas and thoughts.
+
+## Run locally
+
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. No build step or package installation is required. You can also open `index.html` directly.
+
+## Files
+
+- `index.html`: homepage, biography, product list, and contact links.
+- `notlinear.html` and `cost-caddy.html`: product descriptions and external website links.
+- `style.css`: responsive styles, grayscale typography, contact accents, and neutral product hover states.
+- `script.js`: sunflower drawing and color cycling, scrolling heading, and subtle product interactions. Respects reduced-motion preferences.
+- `fonts/` and `fonts.css`: locally hosted Space Grotesk and Space Mono, with their OFL licenses.
+- `gsap.min.js` and `ScrollTrigger.min.js`: animation libraries with vendor license notices retained.
+
+Serve this directory with any static hosting provider. All paths are relative and all required assets are included.

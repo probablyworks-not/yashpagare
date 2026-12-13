@@ -1,3 +1,13 @@
+// Normalize old homepage URLs without reloading or losing their destination.
+const initialAnchor=['#main','#products'].includes(location.hash)?location.hash:'';
+function cleanHomeAddress(){
+ if(location.protocol==='file:')return;
+ const cleanPath=location.pathname.replace(/index\.html$/,'');
+ if(cleanPath!==location.pathname||['#main','#products','#top'].includes(location.hash)){
+  history.replaceState(history.state,'',cleanPath+location.search);
+ }
+}
+cleanHomeAddress();
 // GSAP from the local design library. Vendor license retained in gsap.min.js.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const opening=document.querySelector('.opening');
@@ -25,7 +35,13 @@ function rest(){drawing.pause();gsap.set(flower,{opacity:1});gsap.set(shapes,{st
 reduced.addEventListener('change',event=>{paused=event.matches;if(paused)rest();else{drawing.restart();sync();}});
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)rest();else if(!paused)drawing.restart();sync();},{threshold:.01}).observe(opening);
 document.addEventListener('visibilitychange',sync);
-document.querySelectorAll('a[href="#main"]').forEach(link=>link.addEventListener('click',()=>{document.querySelector('#main').focus({preventScroll:true});}));
+document.querySelectorAll('a[href="#main"]').forEach(link=>link.addEventListener('click',event=>{
+ event.preventDefault();
+ const main=document.querySelector('#main');
+ main.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+ main.focus({preventScroll:true});
+ cleanHomeAddress();
+}));
 if(paused)rest();else drawing.play();
 gsap.registerPlugin(ScrollTrigger);
 const heading=document.querySelector('.enter');
@@ -45,7 +61,7 @@ function layoutHeading(){
  .fromTo(opening,{y},{y:end,ease:'none'},0)
  .fromTo(heading,{x,scale:1},{x,scale:1,ease:'none'},0);
 }
-document.fonts.ready.then(()=>{layoutHeading();ScrollTrigger.refresh();if(location.hash==='#main'||location.hash==='#products')document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});});
+document.fonts.ready.then(()=>{layoutHeading();ScrollTrigger.refresh();if(initialAnchor)document.querySelector(initialAnchor)?.scrollIntoView({behavior:'instant'});});
 let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(layoutHeading,100);});
 reduced.addEventListener('change',layoutHeading);
 

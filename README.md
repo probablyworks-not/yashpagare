@@ -13,7 +13,7 @@ Open http://localhost:8000. No build step or package installation is required. Y
 ## Files
 
 - `index.html`: homepage, biography, product list, and contact links.
-- `notlinear.html` and `cost-caddy.html`: product descriptions and external website links.
+- `notlinear.html`, `cost-caddy.html`, and `outreach-agents.html`: product descriptions and available external website links.
 - `style.css`: responsive styles, grayscale typography, contact accents, and neutral product hover states.
 - `script.js`: sunflower drawing and color cycling, scrolling heading, and subtle product interactions. Respects reduced-motion preferences.
 - `fonts/` and `fonts.css`: locally hosted Space Grotesk and Space Mono, with their OFL licenses.

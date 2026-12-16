@@ -51,11 +51,14 @@
 :root{--product-hover:#eeeeee}.home .product a:hover,.home .product a:focus-visible,.home .product a:active{background:var(--product-hover);color:var(--title-ink)}.home .product a:focus-visible{outline-color:var(--section-ink)}
 
 /* Work follows the existing text hierarchy and section rhythm. */
+.home .work{border-top:1px solid var(--heading-rule);padding-top:24px}
 .work-list{list-style:none;padding:0;margin:0}
 .work-list li+li{margin-top:24px}
 .work-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
 .work-heading h3{margin:0;font-size:19px;line-height:1.65;font-weight:500;color:var(--section-ink)}
 .work-dates{margin:0;font-size:14px;color:var(--body-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.work-role{margin:0 0 4px;font-size:14px;color:var(--body-ink)}
+.work-role{font-size:16px;font-weight:400;color:var(--body-ink)}
+.work-separator{padding:0 4px;font-weight:400;color:var(--body-ink)}
+.work-heading{margin-bottom:4px}
 .work-summary{margin:0;font-size:16px;line-height:1.6;color:var(--body-ink);text-wrap:pretty}
-@media(max-width:600px){.work-heading{gap:0 16px}.work-heading h3{font-size:18px}.work-dates,.work-role{font-size:13px}.work-summary{font-size:16px;line-height:1.55}}
+@media(max-width:600px){.work-heading{gap:0 16px}.work-heading h3{font-size:18px}.work-dates{font-size:13px}.work-role{font-size:16px}.work-summary{font-size:16px;line-height:1.55}}

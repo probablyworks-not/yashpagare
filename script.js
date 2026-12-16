@@ -50,16 +50,14 @@ function dock(progress){const settled=progress>=.9999;if(settled&&!opening.class
 let coverTween;
 function layoutHeading(){
  coverTween?.scrollTrigger?.kill();coverTween?.kill();
- const headerHeight=opening.offsetHeight;
  const end=Math.max(1,innerHeight);
  dock(0);gsap.set(heading,{clearProps:'transform'});gsap.set(opening,{clearProps:'transform'});
- const box=heading.getBoundingClientRect();
- const x=innerWidth/2-box.left-box.width/2;
- const y=innerHeight/2-(box.top+scrollY)-box.height/2;
- if(reduced.matches){gsap.set(opening,{y:end});gsap.set(heading,{x:0,y:0,scale:1});dock(1);opening.style.setProperty('--header-paper',1);return;}
+ // CSS owns centering, including before fonts and animation scripts load.
+ // Travel to the slot's actual position so docking has no final-frame jump.
+ const y=headingSlot.getBoundingClientRect().top+scrollY-opening.offsetTop;
+ if(reduced.matches){gsap.set(opening,{y:0});dock(1);opening.style.setProperty('--header-paper',1);return;}
  coverTween=gsap.timeline({scrollTrigger:{trigger:document.body,start:'top top',end:()=>'+='+end,scrub:true,invalidateOnRefresh:true,onUpdate:self=>dock(self.progress)}})
- .fromTo(opening,{y},{y:end,ease:'none'},0)
- .fromTo(heading,{x,scale:1},{x,scale:1,ease:'none'},0);
+ .fromTo(opening,{y:0},{y,ease:'none'},0);
 }
 document.fonts.ready.then(()=>{layoutHeading();ScrollTrigger.refresh();if(initialAnchor)document.querySelector(initialAnchor)?.scrollIntoView({behavior:'instant'});});
 let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(layoutHeading,100);});

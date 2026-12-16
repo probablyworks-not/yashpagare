@@ -62,3 +62,10 @@
 .work-heading{margin-bottom:4px}
 .work-summary{margin:0;font-size:16px;line-height:1.6;color:var(--body-ink);text-wrap:pretty}
 @media(max-width:600px){.work-heading{gap:0 16px}.work-heading h3{font-size:18px}.work-dates{font-size:13px}.work-role{font-size:16px}.work-summary{font-size:16px;line-height:1.55}}
+
+/* Match the first paint to the scroll animation's starting position. */
+.home .opening:not(.docked){top:calc(50svh - 24px)}
+.home .opening:not(.docked) .enter{top:0;left:50%;transform:translateX(-50%)}
+.js .sunflower svg path,.js .sunflower svg circle{opacity:0}
+@media(max-width:600px){.home .opening:not(.docked){top:calc(50svh - 18px)}}
+@media(prefers-reduced-motion:reduce){.js .sunflower svg path,.js .sunflower svg circle{opacity:1}}

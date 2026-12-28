@@ -69,3 +69,15 @@
 .js .sunflower svg path,.js .sunflower svg circle{opacity:0}
 @media(max-width:600px){.home .opening:not(.docked){top:calc(50svh - 18px)}}
 @media(prefers-reduced-motion:reduce){.js .sunflower svg path,.js .sunflower svg circle{opacity:1}}
+
+footer .resume{display:inline-flex;align-items:center}
+footer .resume a[download]{display:grid;place-items:center;width:28px}
+footer .resume a[download]:hover{opacity:.7}
+@media(max-width:480px){.home footer{flex-wrap:wrap;gap:4px clamp(8px,4vw,18px)}}
+
+/* Products without a destination keep the same typography and row spacing. */
+.home .product-label{display:flex;align-items:center;gap:12px;width:fit-content;min-height:44px;padding:6px 12px;margin-left:-12px;font-size:19px;color:var(--section-ink)}
+@media(max-width:600px){.home .product-label{font-size:18px;min-height:40px}}
+
+.work-heading h3 .bio-link,.work-heading h3 .bio-link:hover,.work-heading h3 .bio-link:focus-visible{color:inherit;text-decoration:none}
+.work-heading h3 .bio-link:is(:hover,:focus-visible){text-decoration:underline}

@@ -81,3 +81,6 @@ footer .resume a[download]:hover{opacity:.7}
 
 .work-heading h3 .bio-link,.work-heading h3 .bio-link:hover,.work-heading h3 .bio-link:focus-visible{color:inherit;text-decoration:none}
 .work-heading h3 .bio-link:is(:hover,:focus-visible){text-decoration:underline}
+
+/* Product research details follow the existing type and monochrome palette. */
+.outreach-description section{margin-bottom:40px}.outreach-description h2{font-size:22px;margin-bottom:16px}.outreach-description section p:last-child{margin-bottom:0}.product-tools{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55;text-align:left}.product-tools th,.product-tools td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.product-tools th:first-child{padding-left:0;width:34%}.product-tools td:last-child,.product-tools th:last-child{padding-right:0}.product-tools tbody th{font-weight:500}.outreach-description ul{padding-left:24px;margin:0}.outreach-description li+li{margin-top:16px}@media(max-width:600px){.product-tools{font-size:14px}.product-tools th,.product-tools td{padding:12px 8px}.outreach-description h2{font-size:20px}}
